@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+/* ---------- design tokens ---------- */
+@theme {
+  --color-paper: #f3eee4;
+  --color-paper-2: #ebe4d6;
+  --color-card: #f8f4ec;
+  --color-ink: #1c1a17;
+  --color-muted: #6b655c;
+  --color-line: #e2dacb;
+  --color-line-strong: #cfc4b0;
+  --color-req: #e8590c;
+  --color-res: #2f7d5b;
+  --color-err: #c2362b;
+  --color-sec: #3f5a96;
+  --color-amber: #a8770f;
+
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "Cascadia Mono", monospace;
+}
+
+/* dark "terminal" mode: same tokens, swapped values */
+[data-theme="terminal"] {
+  --color-paper: #12110f;
+  --color-paper-2: #1a1916;
+  --color-card: #191815;
+  --color-ink: #ece6da;
+  --color-muted: #9a9387;
+  --color-line: #2a2823;
+  --color-line-strong: #3a372f;
+  --color-req: #ff7a33;
+  --color-res: #4fb588;
+  --color-err: #ec5a4c;
+  --color-sec: #8ea4dd;
+  --color-amber: #e0a93b;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  /* engineering graph paper */
+  background-image: radial-gradient(var(--color-line-strong) 0.9px, transparent 1px);
+  background-size: 22px 22px;
+  background-attachment: fixed;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-req) 25%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-req);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- small utilities ---------- */
+@utility font-display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.02;
+}
+
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+@utility card {
+  background: color-mix(in srgb, var(--color-card) 88%, transparent);
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+}
+
+@utility skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  padding: 0.5rem 0.9rem;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  &:focus { top: 1rem; }
+}
+
+/* ---------- career trace: the still-open span keeps growing ---------- */
+@keyframes span-grow {
+  0% { transform: scaleX(0.2); opacity: 0.9; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+.span-open-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: 18px;
+  transform-origin: left center;
+  animation: span-grow 2.6s ease-out infinite;
+}
+[data-paused] .span-open-edge { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .span-open-edge { animation: none; opacity: 0.35; }
+}
+
+/* ---------- CO₂ AR room ---------- */
+.co2-bubble {
+  border-color: color-mix(in srgb, var(--color-ink) 22%, transparent);
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--color-card) 92%, transparent), color-mix(in srgb, var(--color-line-strong) 50%, transparent));
+  color: var(--color-muted);
+  transition: background 400ms, border-color 400ms, opacity 200ms;
+}
+.co2-bubble[data-near="1"] {
+  border-color: color-mix(in srgb, var(--color-err) 45%, transparent);
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--color-card) 88%, transparent), color-mix(in srgb, var(--color-err) 26%, transparent));
+  color: var(--color-err);
+}
+.co2-bubble[data-big="0"] .co2-label { display: none; }
+@keyframes co2-air {
+  from { stroke-dashoffset: 48; opacity: 0.2; }
+  50% { opacity: 1; }
+  to { stroke-dashoffset: 0; opacity: 0.2; }
+}
+.co2-air { stroke-dasharray: 16 8; animation: co2-air 1.4s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .co2-air { animation: none; }
+}
