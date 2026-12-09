@@ -39,7 +39,7 @@ export const site = {
     github: { label: "github.com/Swayanshu18", href: "https://github.com/Swayanshu18" },
     linkedin: { label: "linkedin.com/in/swayanshu-rout", href: "https://www.linkedin.com/in/swayanshu-rout-37b022257/" },
     leetcode: { label: "leetcode.com/u/Mitochondria1808_", href: "https://leetcode.com/u/Mitochondria1808_/" },
-    resume: "https://drive.google.com/file/d/1n4ZD1Fh8qSpdhw7ngRSRsuei8dKwT-ag/view",
+    resume: "https://drive.google.com/file/d/109EZIbl7BmyqMpF3QG76aZV2uZxA7ZWe/view?usp=sharing",
   },
 };
 
